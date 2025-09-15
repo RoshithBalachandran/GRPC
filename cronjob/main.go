@@ -32,7 +32,7 @@ func ClearSession(c*cron.Cron){
 func main(){
 	c:=cron.New(cron.WithSeconds())
 
-	c.AddFunc("@every 2s",ClearSession())
+	c.AddFunc("@every 2s",func() {ClearSession(c)})
 
 	c.Start()
 
