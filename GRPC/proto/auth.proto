@@ -1,0 +1,26 @@
+syntax ="proto3";
+
+package auth;
+
+
+option go_package="./proto";
+
+service AuthServer {
+    rpc Signin (SigninRequest) returns (AuthResponse);
+    rpc Login(LoginRequest) returns (AuthResponse);
+}
+
+message SigninRequest{
+   string Name =1;
+   string Password=2;
+}
+
+message LoginRequest{
+    string Name =1;
+   string Password=2;
+}
+
+message AuthResponse{
+    string Message=1;
+    bool Sucess=2;
+}
